@@ -1,0 +1,38 @@
+{
+  "server_name": "my-server",
+
+  "disk": {
+    "paths": ["/"],
+    "warning_percent": 80,
+    "critical_percent": 90
+  },
+
+  "memory": {
+    "warning_percent": 80,
+    "critical_percent": 90
+  },
+
+  "cpu": {
+    "warning_percent": 80,
+    "critical_percent": 95
+  },
+
+  "processes": ["python"],
+
+  "ports": [
+    {"name": "Google DNS", "host": "8.8.8.8", "port": 53}
+  ],
+
+  "urls": [
+    {"name": "GitHub", "url": "https://github.com"},
+    {"name": "Google", "url": "https://www.google.com"}
+  ],
+
+  "email": {
+    "enabled": false,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "from": "",
+    "to": ["you@example.com"]
+  }
+}
