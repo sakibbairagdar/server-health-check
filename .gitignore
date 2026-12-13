@@ -1,0 +1,12 @@
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+
+# my real config (can have server names / emails) - only the example is in git
+config.json
+
+# generated reports
+reports/
