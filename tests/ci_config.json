@@ -1,0 +1,7 @@
+{
+  "server_name": "github-actions-runner",
+  "disk": {"paths": ["/"], "warning_percent": 98, "critical_percent": 99},
+  "memory": {"warning_percent": 98, "critical_percent": 99},
+  "processes": ["python"],
+  "urls": [{"name": "GitHub", "url": "https://github.com"}]
+}
