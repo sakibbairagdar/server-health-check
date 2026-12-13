@@ -40,8 +40,19 @@ def test_check_memory(monkeypatch):
 
 
 def test_check_process_running():
-    # pytest itself runs inside python, so a "python" process always exists here
-    assert checks.check_process("python")["status"] == "OK"
+    # the process running this test always exists, so look for its own name
+    my_name = checks.psutil.Process().name()
+    assert checks.check_process(my_name)["status"] == "OK"
+
+
+def test_check_process_by_command_line(monkeypatch):
+    # like a java app: process name is "java" but the command line has the jar name
+    class FakeProcess:
+        info = {"name": "java", "cmdline": ["java", "-jar", "/opt/app/myapp.jar"]}
+
+    monkeypatch.setattr(checks.psutil, "process_iter", lambda attrs: [FakeProcess()])
+    assert checks.check_process("myapp.jar")["status"] == "OK"
+    assert checks.check_process("otherapp")["status"] == "CRITICAL"
 
 
 def test_check_process_missing():

@@ -60,10 +60,16 @@ def check_cpu(warning, critical):
 
 
 def check_process(name):
-    """Check if a process with this name is running (like `ps -ef | grep name`)."""
-    for proc in psutil.process_iter(["name"]):
+    """
+    Check if a process is running (like `ps -ef | grep name`).
+    Looks at the process name and the full command line, so "myapp.jar"
+    is found even though the process name is just "java".
+    """
+    for proc in psutil.process_iter(["name", "cmdline"]):
         proc_name = proc.info["name"] or ""
-        if name.lower() in proc_name.lower():
+        # cmdline can be None if we don't have permission to read it
+        command_line = " ".join(proc.info["cmdline"] or [])
+        if name.lower() in proc_name.lower() or name.lower() in command_line.lower():
             return {"check": "process", "target": name, "status": "OK", "message": "running"}
 
     return {"check": "process", "target": name, "status": "CRITICAL", "message": "not running"}
